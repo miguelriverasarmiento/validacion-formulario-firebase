@@ -25,15 +25,15 @@ document.getElementById("formulario").addEventListener("submit", (event) => {
   event.preventDefault();
 
   // Validar compo nombre
-  let entradaNombre = document.getElementById("name");
-  let errorNombre = document.getElementById("nameError");
+  let nombreEntrada = document.getElementById("name");
+  let nombreError = document.getElementById("nameError");
 
-  if (entradaNombre.value.trim() === "") {
-    errorNombre.textContent = "Por favor, introduce tu nombre";
-    errorNombre.classList.add("error-message");
+  if (nombreEntrada.value.trim() === "") {
+    nombreError.textContent = "Por favor, introduce tu nombre";
+    nombreError.classList.add("error-message");
   } else {
-    errorNombre.textContent = "";
-    errorNombre.classList.remove("error-message");
+    nombreError.textContent = "";
+    nombreError.classList.remove("error-message");
   }
 
   // Validar correo electronico
@@ -42,7 +42,7 @@ document.getElementById("formulario").addEventListener("submit", (event) => {
   let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailPattern.test(emailEntrada.value)) {
     emailError.textContent = "Por favor, introduce un email valido";
-    errorNombre.classList.add("error-message");
+    emailError.classList.add("error-message");
   } else {
     emailError.textContent = "";
     emailError.classList.remove("error-message");
@@ -58,17 +58,17 @@ document.getElementById("formulario").addEventListener("submit", (event) => {
       "La contraseña debe tener almenos 8 caracteres, numeros, mayusculas y minusculas y caracteres especiales";
     contraseñaError.classList.add("error-message");
   } else {
-    emailError.textContent = "";
-    emailError.classList.remove("error-message");
+    contraseñaError.textContent = "";
+    contraseñaError.classList.remove("error-message");
   }
-
+  // Si todos los campos son validos enviar formulario
   if (
-    !errorNombre.textContent &&
-    !emailError.textContent &&
-    !contraseñaEntrada.textContent
+    !nombreError.textContent.trim() &&
+    !emailError.textContent.trim() &&
+    !contraseñaError.textContent.trim()
   ) {
     addDoc(collection(db, "users"), {
-      nombre: entradaNombre.value,
+      nombre: nombreEntrada.value,
       email: emailEntrada.value,
       password: contraseñaEntrada.value,
     })
